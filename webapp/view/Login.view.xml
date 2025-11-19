@@ -1,0 +1,16 @@
+<mvc:View
+    controllerName="omp.ompui.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    
+    <Page id="LoginPage" title="Login">
+        <content>
+            <VBox id="loginVBox" class="sapUiLargeMargin" width="100%" justifyContent="Center" alignItems="Center">
+                <Input id="loginEmail" placeholder="Email" type="Email" width="300px"/>
+                <Input id="loginPassword" placeholder="Password" type="Password" width="300px" class="sapUiSmallMarginTop"/>
+                <Button id="loginBtn" text="Login" width="300px" class="sapUiSmallMarginTop" press=".onLogin"/>
+                <Button id="gotoSignupBtn" text="Create Account" width="300px" type="Transparent" class="sapUiSmallMarginTop" press=".goSignup"/>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

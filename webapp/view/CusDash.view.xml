@@ -1,0 +1,44 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="ompui.controller.CustomerDash">
+
+    <Page id="_IDGenPage1" title="Customer Dashboard" showNavButton="false">
+
+        <!-- Header: Search + Cart -->
+        <Bar id="_IDGenBar">
+            <SearchField id="_IDGenSearchField" width="50%" placeholder="Search for products..."/>
+            <Button id="_IDGenButton" icon="sap-icon://cart"/>
+        </Bar>
+
+        <!-- Banner / Promotions -->
+        <Carousel id="_IDGenCarousel" height="200px">
+            <Image id="_IDGenImage" src="images/promo1.jpg"/>
+            <Image id="_IDGenImage1" src="images/promo2.jpg"/>
+        </Carousel>
+
+        <!-- Categories -->
+        <ScrollContainer id="_IDGenScrollContainer" horizontal="true" vertical="false" height="60px">
+            <HBox id="_IDGenHBox1">
+                <Button id="_IDGenButton1" text="Electronics"/>
+                <Button id="_IDGenButton2" text="Fashion"/>
+                <Button id="_IDGenButton4" text="Home"/>
+                <Button id="_IDGenButton5" text="Toys"/>
+                <Button id="_IDGenButton6" text="Books"/>
+            </HBox>
+        </ScrollContainer>
+
+        <!-- Product Grid -->
+        <VBox id="_IDGenVBox1" class="productGrid">
+            <FlexBox id="_IDGenFlexBox" wrap="Wrap" justifyContent="Start" renderType="Bare" items="{products>/products}">
+                <VBox id="_IDGenVBox2" class="productCard">
+                    <Image id="_IDGenImage2" src="{products>img}" width="150px"/>
+                    <Text id="_IDGenText2" text="{products>name}" wrapping="false"/>
+                    <Text id="_IDGenText3" text="{products>price}"/>
+                    <Button id="_IDGenButton7" text="Add to Cart" type="Emphasized"/>
+                </VBox>
+            </FlexBox>
+        </VBox>
+
+    </Page>
+</mvc:View>

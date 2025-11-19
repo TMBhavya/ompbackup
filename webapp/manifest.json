@@ -1,0 +1,66 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "omp.ompui",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "0.0.1" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}"
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+
+  "sap.ui5": {
+    "flexEnabled": true,
+    "rootView": {
+      "viewName": "omp.ompui.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+
+    "dependencies": {
+      "minUI5Version": "1.142.1",
+      "libs": { "sap.m": {}, "sap.ui.core": {} }
+    },
+
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "omp.ompui.i18n.i18n" }
+      }
+    },
+
+    "resources": {
+      "css": [{ "uri": "css/style.css" }]
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "omp.ompui.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "transition": "slide",
+        "async": true
+      },
+      "routes": [
+        { "pattern": "", "name": "Login", "target": "Login" },
+        { "pattern": "signup", "name": "Signup", "target": "Signup" },
+        { "pattern": "empdash", "name": "EmpDash", "target": "EmpDash" },
+        { "pattern": "cusdash", "name": "CusDash", "target": "CusDash" }
+      ],
+      "targets": {
+        "Login": { "viewName": "Login", "viewId": "Login" },
+        "Signup": { "viewName": "Signup", "viewId": "Signup" },
+        "EmpDash": { "viewName": "EmpDash", "viewId": "EmpDash" },
+        "CusDash": { "viewName": "CusDash", "viewId": "CusDash" }
+      }
+    }
+  }
+}

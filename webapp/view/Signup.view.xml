@@ -1,0 +1,24 @@
+<mvc:View
+    controllerName="omp.ompui.controller.Signup"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <Page id="SignupPage" title="Create Account">
+        <content>
+            <VBox id="signupVBox" class="sapUiLargeMargin" width="100%" justifyContent="Center" alignItems="Center">
+                <Input id="signupName" placeholder="Full Name" width="300px" />
+                <Input id="signupEmail" placeholder="Email" type="Email" width="300px" class="sapUiSmallMarginTop"/>
+                <Input id="signupPassword" placeholder="Password" type="Password" width="300px" class="sapUiSmallMarginTop"/>
+                <Select id="signupRole" width="300px" class="sapUiSmallMarginTop">
+                    <items>
+                        <core:Item id="_IDGenItem1" key="customer" text="Customer" />
+                        <core:Item id="_IDGenItem2" key="employee" text="Employee" />
+                    </items>
+                </Select>
+                <Button id="createAccountBtn" text="Create Account" width="300px" class="sapUiSmallMarginTop" press=".onSignup"/>
+                <Button id="gotoLoginBtn" text="Back to Login" width="300px" type="Transparent" class="sapUiSmallMarginTop" press=".goLogin"/>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
