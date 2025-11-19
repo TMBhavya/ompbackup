@@ -1,0 +1,18 @@
+<mvc:View
+    controllerName="omp.ompui.controller.AddProduct"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <Page id="_IDGenPage3" title="Add Product">
+        <content>
+            <VBox id="_IDGenVBox" class="sapUiLargeMargin">
+                <Input id="prodName" placeholder="Product Name"/>
+                <Input id="prodPrice" type="Number" placeholder="Price"/>
+                <Input id="prodDesc" placeholder="Description"/>
+
+                <Button id="_IDGenButton3" text="Add Product" press="onAddProduct" type="Accept"/>
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

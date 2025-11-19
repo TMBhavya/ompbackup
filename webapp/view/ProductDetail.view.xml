@@ -1,0 +1,20 @@
+<mvc:View controllerName="omp.ompui.controller.ProductDetail" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc">
+  <Page id="productDetailPage" title="{/product/name}">
+    <content>
+      <VBox id="_IDGenVBox5" class="detailContainer">
+        <Image id="_IDGenImage1" src="{/product/img}" width="320px" height="320px"/>
+        <Text id="_IDGenText6" text="{/product/name}" class="detailName"/>
+        <Text id="_IDGenText7" text="by DU" class="detailSeller"/>
+        <HBox id="_IDGenHBox3" class="detailPriceRow">
+          <Text id="_IDGenText8" text="₹ {/product/price}" class="detailPrice"/>
+          <Text id="_IDGenText9" text="{/product/discount}%" class="detailDiscount"/>
+        </HBox>
+        <Text id="_IDGenText10" text="{/product/desc}" class="detailDesc"/>
+        <HBox id="_IDGenHBox4" justifyContent="SpaceBetween" class="detailActions">
+          <Button id="_IDGenButton" text="Add to Cart" press="onAddToCart"/>
+          <Button id="_IDGenButton6" text="Buy Now" type="Accept" press="onBuyNow"/>
+        </HBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

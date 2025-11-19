@@ -30,7 +30,7 @@ sap.ui.define([
             if (user.role === "employee") {
                 router.navTo("EmpDash");
             } else {
-                router.navTo("CusDash");
+                router.navTo("CustDash");
             }
 
             MessageToast.show(`Welcome, ${user.name}!`);

@@ -1,78 +1,83 @@
 <mvc:View
-    controllerName="ompui.controller.EmpDash"
+    controllerName="omp.ompui.controller.EmpDash"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
-    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
     xmlns:viz="sap.viz.ui5.controls"
-    xmlns:vizdata="sap.viz.ui5.data"
-    xmlns:vizfeed="sap.viz.ui5.controls.common.feeds">
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
 
-    <!-- ToolPage -->
-    <tnt:ToolPage id="empToolPage">
+    <Page id="empPage" title="Employee Dashboard">
+        <content>
+            <HBox id="empHBoxRoot" class="sapUiSmallMargin">
 
-        <!-- Header -->
-        <tnt:header>
-            <tnt:ToolHeader id="_IDGenToolHeader1">
-                <OverflowToolbar id="_IDGenOverflowToolbar">
-                    <Title id="_IDGenTitle" text="Employee Dashboard"/>
-                    <ToolbarSpacer id="_IDGenToolbarSpacer"/>
-                    <Button id="_IDGenButton3" text="Refresh" press=".onRefresh"/>
-                </OverflowToolbar>
-            </tnt:ToolHeader>
-        </tnt:header>
+                <!-- SIDE NAVIGATION -->
+                <VBox id="empSideNav" width="200px" class="sapUiSmallMargin">
+                    <Button id="empNavAllOrders" text="All Orders" press="onNavAllOrders"/>
+                    <Button id="empNavPending" text="Pending Orders" press="onNavPending"/>
+                    <Button id="empNavApproved" text="Approved Orders" press="onNavApproved"/>
+                    <Button id="empNavAddProduct" text="Add Product" press="onNavAddProduct"/>
+                    <Button id="empNavLogout" text="Logout" press="onLogout" type="Reject"/>
+                </VBox>
 
-        <!-- Side Navigation -->
-        <tnt:sideContent>
-            <tnt:SideNavigation id="empSideNav" expanded="true">
-                <tnt:NavigationList id="_IDGenNavigationList">
-                    <tnt:NavigationListItem id="_IDGenNavigationListItem" text="Home" key="home"/>
-                    <tnt:NavigationListItem id="_IDGenNavigationListItem1" text="Orders" key="orders"/>
-                    <tnt:NavigationListItem id="_IDGenNavigationListItem2" text="Reports" key="reports"/>
-                    <tnt:NavigationListItem id="_IDGenNavigationListItem3" text="Settings" key="settings"/>
-                </tnt:NavigationList>
-            </tnt:SideNavigation>
-        </tnt:sideContent>
+                <!-- MAIN AREA -->
+                <VBox id="empMainArea" class="sapUiLargeMargin" width="100%">
 
-        <!-- Main Content -->
-        <tnt:mainContents>
-            <VBox id="_IDGenVBox" class="sapUiSmallMargin">
+                    <!-- TILE SECTION -->
+                    <HBox id="empTilesHBox" class="sapUiSmallMarginBottom" justifyContent="SpaceBetween">
+                        <GenericTile id="empTileTotalOrders" header="Total Orders" class="sapUiTinyMargin">
+                            <TileContent id="empTileContentTotal">
+                                <NumericContent id="empNumTotalOrders" value="{/totalOrders}"/>
+                            </TileContent>
+                        </GenericTile>
 
-                <!-- Tiles Section -->
-                <HBox id="_IDGenHBox" class="sapUiSmallMargin">
-                    <GenericTile id="_IDGenGenericTile" header="Sales">
-                        <TileContent id="_IDGenTileContent">
-                            <Text id="_IDGenText" text="1000 Units"/>
-                        </TileContent>
-                    </GenericTile>
+                        <GenericTile id="empTilePendingOrders" header="Pending Orders" class="sapUiTinyMargin">
+                            <TileContent id="empTileContentPending">
+                                <NumericContent id="empNumPendingOrders" value="{/pendingOrders}"/>
+                            </TileContent>
+                        </GenericTile>
 
-                    <GenericTile id="_IDGenGenericTile1" header="Revenue">
-                        <TileContent id="_IDGenTileContent1">
-                            <Text id="_IDGenText1" text="$5000"/>
-                        </TileContent>
-                    </GenericTile>
-                </HBox>
+                        <GenericTile id="empTileApprovedOrders" header="Approved Orders" class="sapUiTinyMargin">
+                            <TileContent id="empTileContentApproved">
+                                <NumericContent id="empNumApprovedOrders" value="{/approvedOrders}"/>
+                            </TileContent>
+                        </GenericTile>
 
-                <!-- VizFrame Chart -->
-                <viz:VizFrame id="vizFrame" vizType="column" uiConfig="{applicationSet:'fiori'}">
-                    <viz:dataset>
-                        <vizdata:FlattenedDataset id="_IDGenFlattenedDataset" data="{/SalesData}">
-                            <vizdata:dimensions>
-                                <vizdata:DimensionDefinition id="_IDGenDimensionDefinition" name="Month" value="{Month}"/>
-                            </vizdata:dimensions>
-                            <vizdata:measures>
-                                <vizdata:MeasureDefinition id="_IDGenMeasureDefinition" name="Sales" value="{Sales}"/>
-                            </vizdata:measures>
-                        </vizdata:FlattenedDataset>
-                    </viz:dataset>
+                        <GenericTile id="empTileTotalProducts" header="Total Products" class="sapUiTinyMargin">
+                            <TileContent id="empTileContentProducts">
+                                <NumericContent id="empNumTotalProducts" value="{/totalProducts}"/>
+                            </TileContent>
+                        </GenericTile>
+                    </HBox>
 
-                    <viz:feeds>
-                        <vizfeed:FeedItem id="_IDGenFeedItem" uid="categoryAxis" type="Dimension" values="Month"/>
-                        <vizfeed:FeedItem id="_IDGenFeedItem1" uid="valueAxis" type="Measure" values="Sales"/>
-                    </viz:feeds>
-                </viz:VizFrame>
+                    <!-- DONUT CHART (below tiles) -->
+                    <VBox id="empDonutVBox" class="sapUiSmallMarginTop">
+                        <Text id="empDonutTitle" text="Order breakdown (Donut)"/>
+                        <viz:VizFrame
+                            id="empDonutChart"
+                            vizType="donut"
+                            height="320px"
+                            uiConfig="{applicationSet:'fiori'}"
+                            width="100%">
+                            <viz:dataset>
+                                <viz.data:FlattenedDataset id="empFlattenedDataset" data="{/donutData}">
+                                    <viz.data:dimensions>
+                                        <viz.data:DimensionDefinition id="empDimStatus" name="Status" value="{status}"/>
+                                    </viz.data:dimensions>
+                                    <viz.data:measures>
+                                        <viz.data:MeasureDefinition id="empMeasureCount" name="Count" value="{count}"/>
+                                    </viz.data:measures>
+                                </viz.data:FlattenedDataset>
+                            </viz:dataset>
+                            <viz:feeds>
+                                <viz.feeds:FeedItem id="empFeedSize" uid="size" type="Measure" values="Count"/>
+                                <viz.feeds:FeedItem id="empFeedColor" uid="color" type="Dimension" values="Status"/>
+                            </viz:feeds>
+                        </viz:VizFrame>
+                    </VBox>
 
-            </VBox>
-        </tnt:mainContents>
-
-    </tnt:ToolPage>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
 </mvc:View>

@@ -6,7 +6,9 @@
     "i18n": "i18n/i18n.properties",
     "applicationVersion": { "version": "0.0.1" },
     "title": "{{appTitle}}",
-    "description": "{{appDescription}}"
+    "description": "{{appDescription}}",
+    "supportedLocales": ["en"],
+    "fallbackLocale": "en"
   },
 
   "sap.ui": {
@@ -16,6 +18,7 @@
 
   "sap.ui5": {
     "flexEnabled": true,
+
     "rootView": {
       "viewName": "omp.ompui.view.App",
       "type": "XML",
@@ -25,7 +28,11 @@
 
     "dependencies": {
       "minUI5Version": "1.142.1",
-      "libs": { "sap.m": {}, "sap.ui.core": {} }
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.viz": {}
+      }
     },
 
     "models": {
@@ -49,17 +56,38 @@
         "transition": "slide",
         "async": true
       },
+
       "routes": [
         { "pattern": "", "name": "Login", "target": "Login" },
         { "pattern": "signup", "name": "Signup", "target": "Signup" },
+
         { "pattern": "empdash", "name": "EmpDash", "target": "EmpDash" },
-        { "pattern": "cusdash", "name": "CusDash", "target": "CusDash" }
+
+        { "pattern": "orders", "name": "Orders", "target": "Orders" },
+        { "pattern": "orders/{filter}", "name": "OrdersFiltered", "target": "Orders" },
+
+        { "pattern": "addProduct", "name": "AddProduct", "target": "AddProduct" },
+
+        { "pattern": "custdash", "name": "CustDash", "target": "CustDash" },
+
+        { "pattern": "product/{productId}", "name": "ProductDetail", "target": "ProductDetail" },
+        { "pattern": "cart", "name": "Cart", "target": "Cart" }
       ],
+
       "targets": {
-        "Login": { "viewName": "Login", "viewId": "Login" },
-        "Signup": { "viewName": "Signup", "viewId": "Signup" },
-        "EmpDash": { "viewName": "EmpDash", "viewId": "EmpDash" },
-        "CusDash": { "viewName": "CusDash", "viewId": "CusDash" }
+        "Login":      { "viewName": "Login", "viewId": "Login" },
+        "Signup":     { "viewName": "Signup", "viewId": "Signup" },
+
+        "EmpDash":    { "viewName": "EmpDash", "viewId": "EmpDash" },
+
+        "Orders":     { "viewName": "Orders", "viewId": "Orders" },
+
+        "AddProduct": { "viewName": "AddProduct", "viewId": "AddProduct" },
+
+        "CustDash":   { "viewName": "CustDash", "viewId": "CustDash" },
+
+        "ProductDetail": { "viewName": "ProductDetail", "viewId": "ProductDetail" },
+        "Cart":          { "viewName": "Cart", "viewId": "Cart" }
       }
     }
   }

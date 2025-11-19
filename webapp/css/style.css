@@ -1,1 +1,18 @@
-/* Enter your custom styles here */
+/* Enter your custom styles here *//* Flipkart-like clean cards */
+.productGridPanel { padding: 8px; }
+.productGridList .sapMListItems { display: grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap: 16px; }
+.productCard { border: 1px solid #e6e6e6; border-radius: 8px; padding: 12px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.productImageBox { padding-right: 12px; }
+.productName { font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
+.productSeller { color: #6b6b6b; font-size: 0.85rem; }
+.productPrice { font-size: 1.15rem; font-weight: 700; margin-right: 8px; color: #111; }
+.productDiscount { color: #ff4d4f; font-weight: 600; }
+.actionRow { margin-top: 10px; gap: 8px; }
+.shopHeader { padding: 12px 8px; }
+.shopTitle { font-size: 1.25rem; font-weight: 700; }
+.productInfoBox { width: 100%; display:flex; flex-direction:column; justify-content:space-between; }
+.detailContainer { padding: 16px; display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+.detailName { font-size:1.25rem; font-weight:700; }
+.detailPrice { font-size:1.4rem; font-weight:800; }
+.detailDesc { color:#555; }
+.cartFooter { position: sticky; bottom: 0; background: #fff; padding: 8px; }

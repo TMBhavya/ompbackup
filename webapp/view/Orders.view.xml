@@ -1,0 +1,17 @@
+<mvc:View
+    controllerName="omp.ompui.controller.Orders"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <Page id="_IDGenPage2" title="Orders">
+        <content>
+            <List id="ordersList" items="{/filteredOrders}">
+                <StandardListItem id="_IDGenStandardListItem"
+                    title="Order #{orderId}"
+                    description="Product: {productName} | Customer: {customerName}"
+                    info="{status}" />
+            </List>
+        </content>
+    </Page>
+
+</mvc:View>

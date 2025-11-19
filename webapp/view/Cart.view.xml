@@ -1,0 +1,17 @@
+<mvc:View controllerName="omp.ompui.controller.Cart" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+  <Page id="_IDGenPage1" title="My Cart">
+    <content>
+      <List id="cartList" items="{/cart}">
+        <items>
+          <StandardListItem id="_IDGenStandardListItem1" title="{name}" description="Qty: {qty} — ₹ {price}" type="Active"/>
+        </items>
+      </List>
+
+      <Toolbar id="_IDGenToolbar" class="cartFooter">
+        <Title id="_IDGenTitle" text="{= 'Total: ₹ ' + ${/cartTotal} }"/>
+        <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+        <Button id="_IDGenButton7" text="Checkout" press="onCheckout" type="Accept"/>
+      </Toolbar>
+    </content>
+  </Page>
+</mvc:View>
