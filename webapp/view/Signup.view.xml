@@ -3,22 +3,44 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
-    
+
     <Page id="SignupPage" title="Create Account">
         <content>
-            <VBox id="signupVBox" class="sapUiLargeMargin" width="100%" justifyContent="Center" alignItems="Center">
-                <Input id="signupName" placeholder="Full Name" width="300px" />
-                <Input id="signupEmail" placeholder="Email" type="Email" width="300px" class="sapUiSmallMarginTop"/>
-                <Input id="signupPassword" placeholder="Password" type="Password" width="300px" class="sapUiSmallMarginTop"/>
-                <Select id="signupRole" width="300px" class="sapUiSmallMarginTop">
-                    <items>
-                        <core:Item id="_IDGenItem1" key="customer" text="Customer" />
-                        <core:Item id="_IDGenItem2" key="employee" text="Employee" />
-                    </items>
-                </Select>
-                <Button id="createAccountBtn" text="Create Account" width="300px" class="sapUiSmallMarginTop" press=".onSignup"/>
-                <Button id="gotoLoginBtn" text="Back to Login" width="300px" type="Transparent" class="sapUiSmallMarginTop" press=".goLogin"/>
+
+            <!-- FULL CENTER CONTAINER -->
+            <VBox id="_IDGenVBox10" width="100%" height="100%"
+                  justifyContent="Center"
+                  alignItems="Center"
+                  class="signupCenterBox">
+
+                <!-- TITLE -->
+                
+
+                <!-- SIGNUP CARD -->
+                <VBox id="_IDGenVBox11" class="signupCard" justifyContent="Center" alignItems="Center">
+                    <Title id="_IDGenTitle2" text="CREATE ACCOUNT" level="H2" class="signupTitle"/>
+                    <Input id="signupName" placeholder="Full Name" width="100%"/>
+                    <Input id="signupEmail" placeholder="Email" type="Email" width="100%"
+                           class="sapUiSmallMarginTop"/>
+                    <Input id="signupPassword" placeholder="Password" type="Password" width="100%"
+                           class="sapUiSmallMarginTop"/>
+
+                    <Select id="signupRole" width="100%" class="sapUiSmallMarginTop wideSelect">
+                        <items>
+                            <core:Item id="_IDGenItem" key="customer" text="Customer"/>
+                            <core:Item id="_IDGenItem1" key="employee" text="Employee"/>
+                        </items>
+                    </Select>
+
+                    <Button id="createAccountBtn" text="Create Account" width="100%"
+                            class="sapUiSmallMarginTop" press=".onSignup"/>
+                    <Button id="gotoLoginBtn" text="Back to Login" width="100%"
+                            type="Transparent" class="sapUiSmallMarginTop" press=".goLogin"/>
+
+                </VBox>
+
             </VBox>
+
         </content>
     </Page>
 </mvc:View>

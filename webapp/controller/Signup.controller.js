@@ -7,6 +7,23 @@ sap.ui.define([
 
     return Controller.extend("omp.ompui.controller.Signup", {
 
+        onInit: function () {
+            // Auto-slide Carousel every 3 seconds
+            const oCarousel = this.byId("signupCarousel");
+            if (oCarousel) {
+                setInterval(() => {
+                    const pages = oCarousel.getPages();
+                    if (!pages.length) return;
+
+                    const current = oCarousel.getActivePage();
+                    const index = pages.indexOf(current);
+                    const nextIndex = (index + 1) % pages.length;
+
+                    oCarousel.setActivePage(pages[nextIndex]);
+                }, 3000);
+            }
+        },
+
         onSignup: function () {
             const oView = this.getView();
 

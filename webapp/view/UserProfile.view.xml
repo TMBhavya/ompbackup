@@ -1,0 +1,38 @@
+<mvc:View
+    controllerName="omp.ompui.controller.UserProfile"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="_IDGenPage5" title="My Profile" showNavButton="true" navButtonPress="onBack">
+
+        <content>
+
+            <VBox id="_IDGenVBox20" class="sapUiLargeMargin">
+
+                <Text id="_IDGenText44" text="User Details" class="sapUiLargeMarginBottom" />
+
+                <Text id="_IDGenText45" text="Name:" />
+                <Input id="_IDGenInput" value="{/name}" editable="false" />
+
+                <Text id="_IDGenText46" text="Email:" class="sapUiSmallMarginTop"/>
+                <Input id="_IDGenInput1" value="{/email}" editable="false" />
+
+                <Text id="_IDGenText47" text="Update Username:" class="sapUiSmallMarginTop"/>
+                <Input id="newName" placeholder="Enter new username" />
+
+                <Button id="_IDGenButton28" text="Change Username" press="onChangeUsername"
+                        class="sapUiSmallMarginTop" type="Emphasized"/>
+
+                <Text id="_IDGenText48" text="Reset Password:" class="sapUiSmallMarginTop"/>
+                <Input id="newPassword" placeholder="Enter new password" type="Password"/>
+
+                <Button id="_IDGenButton29" text="Reset Password" press="onResetPassword"
+                        class="sapUiSmallMarginTop" type="Accept"/>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

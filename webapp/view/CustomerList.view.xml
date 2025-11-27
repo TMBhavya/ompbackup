@@ -1,0 +1,25 @@
+<mvc:View
+    controllerName="omp.ompui.controller.CustomerList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="customerListPage" title="Customers">
+
+        <List id="customerList"
+              items="{/customers}"
+              mode="SingleSelectMaster"
+              itemPress="onCustomerSelect">
+
+            <items>
+                <StandardListItem id="_IDGenStandardListItem"
+                    
+                    title="{email}"
+                    icon="sap-icon://customer"
+                    type="Navigation"/>
+            </items>
+
+        </List>
+
+    </Page>
+
+</mvc:View>

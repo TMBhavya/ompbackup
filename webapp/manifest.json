@@ -4,28 +4,32 @@
     "id": "omp.ompui",
     "type": "application",
     "i18n": "i18n/i18n.properties",
-    "applicationVersion": { "version": "0.0.1" },
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
     "title": "{{appTitle}}",
-    "description": "{{appDescription}}",
-    "supportedLocales": ["en"],
-    "fallbackLocale": "en"
+    "description": "{{appDescription}}"
   },
-
   "sap.ui": {
     "technology": "UI5",
-    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
   },
-
   "sap.ui5": {
     "flexEnabled": true,
-
     "rootView": {
       "viewName": "omp.ompui.view.App",
       "type": "XML",
       "id": "app",
       "async": true
     },
-
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
     "dependencies": {
       "minUI5Version": "1.142.1",
       "libs": {
@@ -34,18 +38,21 @@
         "sap.viz": {}
       }
     },
-
     "models": {
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
-        "settings": { "bundleName": "omp.ompui.i18n.i18n" }
+        "settings": {
+          "bundleName": "omp.ompui.i18n.i18n"
+        }
       }
     },
-
     "resources": {
-      "css": [{ "uri": "css/style.css" }]
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
     },
-
     "routing": {
       "config": {
         "routerClass": "sap.m.routing.Router",
@@ -56,38 +63,49 @@
         "transition": "slide",
         "async": true
       },
-
       "routes": [
         { "pattern": "", "name": "Login", "target": "Login" },
         { "pattern": "signup", "name": "Signup", "target": "Signup" },
-
         { "pattern": "empdash", "name": "EmpDash", "target": "EmpDash" },
-
         { "pattern": "orders", "name": "Orders", "target": "Orders" },
         { "pattern": "orders/{filter}", "name": "OrdersFiltered", "target": "Orders" },
-
         { "pattern": "addProduct", "name": "AddProduct", "target": "AddProduct" },
-
         { "pattern": "custdash", "name": "CustDash", "target": "CustDash" },
-
         { "pattern": "product/{productId}", "name": "ProductDetail", "target": "ProductDetail" },
-        { "pattern": "cart", "name": "Cart", "target": "Cart" }
+        { "pattern": "cart", "name": "Cart", "target": "Cart" },
+        { "pattern": "orderplaced", "name": "OrderPlaced", "target": "OrderPlaced" },
+        { "pattern": "myorders", "name": "MyOrders", "target": "MyOrders" },
+        { "pattern": "wishlist", "name": "Wishlist", "target": "Wishlist" },
+
+        { "pattern": "customers", "name": "CustomerList", "target": "CustomerList" },
+        { "pattern": "customerorders/{email}", "name": "CustomerOrders", "target": "CustomerOrders" },
+        {
+  "pattern": "profile",
+  "name": "UserProfile",
+  "target": "UserProfile"
+}
+
       ],
-
       "targets": {
-        "Login":      { "viewName": "Login", "viewId": "Login" },
-        "Signup":     { "viewName": "Signup", "viewId": "Signup" },
-
-        "EmpDash":    { "viewName": "EmpDash", "viewId": "EmpDash" },
-
-        "Orders":     { "viewName": "Orders", "viewId": "Orders" },
-
+        "Login": { "viewName": "Login", "viewId": "Login" },
+        "Signup": { "viewName": "Signup", "viewId": "Signup" },
+        "EmpDash": { "viewName": "EmpDash", "viewId": "EmpDash" },
+        "Orders": { "viewName": "Orders", "viewId": "Orders" },
         "AddProduct": { "viewName": "AddProduct", "viewId": "AddProduct" },
-
-        "CustDash":   { "viewName": "CustDash", "viewId": "CustDash" },
-
+        "CustDash": { "viewName": "CustDash", "viewId": "CustDash" },
         "ProductDetail": { "viewName": "ProductDetail", "viewId": "ProductDetail" },
-        "Cart":          { "viewName": "Cart", "viewId": "Cart" }
+        "Cart": { "viewName": "Cart", "viewId": "Cart" },
+        "OrderPlaced": { "viewName": "OrderPlaced", "viewId": "OrderPlaced" },
+        "MyOrders": { "viewName": "MyOrders", "viewId": "MyOrders" },
+        "Wishlist": { "viewName": "Wishlist", "viewId": "Wishlist" },
+
+        "CustomerList": { "viewName": "CustomerList", "viewId": "CustomerList" },
+        "CustomerOrders": { "viewName": "CustomerOrders", "viewId": "CustomerOrders" },
+        "UserProfile": {
+  "viewName": "UserProfile",
+  "viewId": "UserProfile"
+}
+
       }
     }
   }

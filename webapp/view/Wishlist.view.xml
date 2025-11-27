@@ -1,0 +1,29 @@
+<mvc:View
+    controllerName="omp.ompui.controller.Wishlist"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="_IDGenPage4" title="My Wishlist ❤️">
+
+        <List id="wishlistList" items="{/wishlist}" showSeparators="None">
+            <items>
+                <CustomListItem id="_IDGenCustomListItem">
+                    <HBox id="_IDGenHBox2" class="productCard">
+
+                        <Image id="_IDGenImage2" src="{img}" width="120px" height="120px"/>
+
+                        <VBox id="_IDGenVBox14" class="productInfoBox">
+                            <Text id="_IDGenText31" text="{name}" class="productName"/>
+                            <Text id="_IDGenText32" text="{desc}" class="productDesc"/>
+
+                            <Button id="_IDGenButton2" text="Remove" type="Reject" press="onRemove"/>
+                        </VBox>
+
+                    </HBox>
+                </CustomListItem>
+            </items>
+        </List>
+
+    </Page>
+
+</mvc:View>

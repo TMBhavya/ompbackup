@@ -1,0 +1,56 @@
+<mvc:View
+    controllerName="omp.ompui.controller.CustomerOrders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="customerOrdersPage" title="Customer Orders">
+
+        <customHeader>
+            <Toolbar id="_IDGenToolbar2">
+                <Button id="_IDGenButton27" icon="sap-icon://nav-back" press="onBack"/>
+                <Title id="_IDGenTitle3" text="Customer Orders"/>
+                <ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+                <Text id="_IDGenText33" text="{/customerEmail}" class="sapUiTinyMarginEnd"/>
+            </Toolbar>
+        </customHeader>
+
+        <content>
+
+            <VBox id="_IDGenVBox16" class="sapUiSmallMargin">
+
+                <Text id="_IDGenText34" text="Customer: {/customerName}" class="sapUiMediumMarginBottom"/>
+                <Text id="_IDGenText35" text="Email: {/customerEmail}" class="sapUiMediumMarginBottom"/>
+
+                <List id="customerOrdersList" items="{/orders}" showSeparators="All">
+                    <items>
+                        <CustomListItem id="_IDGenCustomListItem4">
+
+                            <VBox id="_IDGenVBox17" class="sapUiSmallMargin">
+
+                                <HBox id="_IDGenHBox12" justifyContent="SpaceBetween">
+                                    <Text id="_IDGenText36" text="Order ID: {orderId}" class="sapUiSmallMarginBottom"/>
+                                    <Text id="_IDGenText37" 
+                                        text="{status}" 
+                                        class="sapUiTinyMargin"
+                                        design="Bold"
+                                    />
+                                </HBox>
+
+                                <Text id="_IDGenText40" text="Product: {productName}"/>
+                                <Text id="_IDGenText41" text="Price: ₹ {price}"/>
+                                <Text id="_IDGenText42" text="Quantity: {quantity}"/>
+                                <Text id="_IDGenText43" text="Date: {createdAt}"/>
+
+                            </VBox>
+
+                        </CustomListItem>
+                    </items>
+                </List>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

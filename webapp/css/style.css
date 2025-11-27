@@ -1,18 +1,241 @@
-/* Enter your custom styles here *//* Flipkart-like clean cards */
+/* ========================================================= */
+/*                  GLOBAL LIGHT + DARK MODE                 */
+/* ========================================================= */
+
+body.darkMode {
+    background: #121212 !important;
+    color: #e5e5e5 !important;
+}
+
+/* Make most SAP texts readable in dark mode */
+body.darkMode .sapMText,
+body.darkMode .sapMLabel,
+body.darkMode .sapUiTinyMarginEnd,
+body.darkMode .productDesc,
+body.darkMode .productName,
+body.darkMode .productPrice,
+body.darkMode .heroMainTitle,
+body.darkMode .heroSubTitle,
+body.darkMode .orderId,
+body.darkMode .productTitle,
+body.darkMode .qtyPrice,
+body.darkMode .orderDate {
+    color: #f1f1f1 !important;
+    -webkit-text-fill-color: #f1f1f1 !important;
+}
+
+/* Product description slightly dim in dark mode */
+body.darkMode .productDesc {
+    color: #cccccc !important;
+}
+
+/* Buttons */
+body.darkMode .sapMBtn {
+    background: #292929 !important;
+    color: white !important;
+}
+body.darkMode .sapMBtnAccept {
+    background: #2ecc71 !important;
+}
+body.darkMode .sapMBtnTransparent {
+    color: #fff !important;
+}
+
+/* Toolbar */
+body.darkMode .sapMTB {
+    background: #1a1a1a !important;
+    border-color: #333 !important;
+}
+
+/* Panels + Cards */
+body.darkMode .productCard,
+body.darkMode .orderCard,
+body.darkMode .sapMPanel,
+body.darkMode .sapMCustomListItem {
+    background: #1e1e1e !important;
+    border-color: #333 !important;
+}
+
+/* Cart Footer */
+body.darkMode .cartFooter {
+    background: #1e1e1e !important;
+    border-color: #333 !important;
+}
+
+/* Hero banner dark mode */
+body.darkMode .heroTextBanner {
+    background: linear-gradient(135deg, #3f3f3f, #565656) !important;
+    box-shadow: 0px 4px 14px rgba(255,255,255,0.06) !important;
+}
+
+/* ========================================================= */
+/*                GRADIENT / STYLING FOR SHOP TITLES         */
+/* ========================================================= */
+
+/* vendor-prefixed and standard background-clip for compatibility */
+.shopTitle,
+.shopSubtitle,
+#shopHeader .sapMText {
+    background: linear-gradient(90deg, #c820a9, #690eae, #c19829);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+/* ========================================================= */
+/*                     PRODUCT GRID + CARDS                  */
+/* ========================================================= */
+
 .productGridPanel { padding: 8px; }
-.productGridList .sapMListItems { display: grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap: 16px; }
-.productCard { border: 1px solid #e6e6e6; border-radius: 8px; padding: 12px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-.productImageBox { padding-right: 12px; }
-.productName { font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
-.productSeller { color: #6b6b6b; font-size: 0.85rem; }
-.productPrice { font-size: 1.15rem; font-weight: 700; margin-right: 8px; color: #111; }
-.productDiscount { color: #ff4d4f; font-weight: 600; }
-.actionRow { margin-top: 10px; gap: 8px; }
-.shopHeader { padding: 12px 8px; }
-.shopTitle { font-size: 1.25rem; font-weight: 700; }
-.productInfoBox { width: 100%; display:flex; flex-direction:column; justify-content:space-between; }
-.detailContainer { padding: 16px; display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
-.detailName { font-size:1.25rem; font-weight:700; }
-.detailPrice { font-size:1.4rem; font-weight:800; }
-.detailDesc { color:#555; }
-.cartFooter { position: sticky; bottom: 0; background: #fff; padding: 8px; }
+
+/* CSSGrid wrapper (the CSSGrid control renders as a container we target by ID/class) */
+.productGrid {
+    display: grid; /* fallback in case CSSGrid control doesn't supply template */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 6px;
+}
+
+/* Ensure CSSGrid control outer element adopts our grid (some implementations render inner wrappers;
+   using both id + class helps; productGrid is the id in the view) */
+#productGrid { grid-template-columns: repeat(3, 1fr); }
+
+/* Product card */
+.productCard {
+    border: 2px solid #e0e7ff;
+    border-radius: 12px;
+    padding: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.productCard:hover {
+    transform: translateY(-6px);
+    border-color: #4f46e5;
+    box-shadow: 0px 10px 24px rgba(79,70,229,0.12);
+}
+
+.productImage {
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.productName {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-top: 10px;
+    color: #222;
+}
+
+.productDesc {
+    margin-top: 6px;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.productPrice {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111;
+    margin-right: 8px;
+}
+
+.productDiscount {
+    color: #ff4d4f;
+    font-weight: 600;
+}
+
+/* Action row */
+.actionRow { margin-top: 12px; gap: 8px; }
+
+/* ========================================================= */
+/*                   HERO TEXT BANNER (NO IMAGES)            */
+/* ========================================================= */
+
+.heroTextBanner {
+    width: 100%;
+    padding: 34px 20px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    text-align: center;
+    background: linear-gradient(135deg, #9e9ae0, #7c6a98);
+    color: white;
+    box-shadow: 0px 4px 14px rgba(0,0,0,0.14);
+}
+
+.heroMainTitle {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* ========================================================= */
+/*                         CART BADGE                        */
+/* ========================================================= */
+
+.cartBadge {
+    background: #ff3b30;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 8px;
+    font-size: 12px;
+    position: relative;
+    top: -8px;
+    left: -18px;
+    font-weight: 700;
+    z-index: 10;
+}
+
+/* ========================================================= */
+/*                      MY ORDERS PAGE                       */
+/* ========================================================= */
+
+.orderCard {
+    padding: 16px;
+    margin: 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+}
+
+.orderId { font-weight: bold; font-size: 14px; }
+.productTitle { font-size: 15px; font-weight: 600; }
+.qtyPrice { font-size: 14px; color: #333; }
+.orderDate { font-size: 12px; color: #777; }
+
+/* STATUS BADGES */
+.statusBadge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+}
+.badgeApproved { background-color: #2ecc71; }
+.badgePending  { background-color: #f39c12; }
+.badgeRejected { background-color: #e74c3c; }
+
+/* ========================================================= */
+/*                       RESPONSIVE                          */
+/* ========================================================= */
+
+@media (max-width: 900px) {
+    .productGrid, #productGrid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .productGrid, #productGrid {
+        grid-template-columns: repeat(1, 1fr) !important;
+    }
+
+    .heroTextBanner { padding: 24px 12px; }
+}

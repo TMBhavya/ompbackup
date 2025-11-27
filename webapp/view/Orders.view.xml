@@ -3,14 +3,28 @@
     xmlns="sap.m"
     xmlns:mvc="sap.ui.core.mvc">
 
-    <Page id="_IDGenPage2" title="Orders">
+    <Page id="OrdersPage" title="Orders">
         <content>
-            <List id="ordersList" items="{/filteredOrders}">
-                <StandardListItem id="_IDGenStandardListItem"
-                    title="Order #{orderId}"
-                    description="Product: {productName} | Customer: {customerName}"
-                    info="{status}" />
+
+            <List id="_IDGenList1" items="{/orders}">
+                <CustomListItem id="_IDGenCustomListItem3">
+                    <VBox id="_IDGenVBox4" class="sapUiSmallMargin">
+
+                        <Text id="_IDGenText3" text="Order #: {orderId}" />
+                        <Text id="_IDGenText12" text="Product: {productName}" />
+                        <Text id="_IDGenText13" text="Customer: {customerName}" />
+                        <Text id="_IDGenText14" text="Status: {status}" />
+
+                        <HBox id="_IDGenHBox5"
+                              visible="{= ${status} === 'Pending' &amp;&amp; ${isEmployee} }">
+                            <Button id="_IDGenButton8" text="Approve" type="Accept" press="onApprove" class="sapUiTinyMarginEnd"/>
+                            <Button id="_IDGenButton9" text="Reject" type="Reject" press="onReject"/>
+                        </HBox>
+
+                    </VBox>
+                </CustomListItem>
             </List>
+
         </content>
     </Page>
 

@@ -1,93 +1,90 @@
 sap.ui.define([
-  "sap/ui/core/mvc/Controller",
-  "sap/ui/model/json/JSONModel",
-  "sap/ui/core/UIComponent",
-  "sap/m/MessageToast"
-], function (Controller, JSONModel, UIComponent, MessageToast) {
-  "use strict";
+    "sap/ui/core/mvc/Controller",
+    "sap/ui/model/json/JSONModel",
+    "sap/m/MessageToast"
+], function(Controller, JSONModel, MessageToast) {
+    "use strict";
 
-  return Controller.extend("omp.ompui.controller.EmpDash", {
+    return Controller.extend("omp.ompui.controller.EmpDash", {
 
-    onInit: function () {
-      // initial load
-      this._loadDashboard();
+        onInit: function () {
+            this.loadAllData();
+            this._loadUserAndClock();
+            sap.ui.getCore().getEventBus().subscribe("omp", "ordersChanged", this.loadAllData, this);
+        },
 
-      // subscribe to events so dashboard updates live
-      var oBus = sap.ui.getCore().getEventBus();
-      oBus.subscribe("omp", "ordersChanged", this._onExternalChange, this);
-      oBus.subscribe("omp", "productsChanged", this._onExternalChange, this);
-      // optional: cartChanged if you want to show cart metrics
-      oBus.subscribe("omp", "cartChanged", this._onExternalChange, this);
-    },
+        _loadUserAndClock: function () {
+            const user = JSON.parse(sessionStorage.getItem("ompLoggedInUser") || "{}");
+            const username = user.name || user.email || "Employee";
 
-    _onExternalChange: function () {
-      // tiny delay to ensure storage was already written by publisher
-      setTimeout(() => this._loadDashboard(), 50);
-    },
+            if (!this.getView().getModel()) {
+                this.getView().setModel(new JSONModel({}));
+            }
 
-    _loadDashboard: function () {
-      // get products and orders from localStorage (use existing keys)
-      const aProducts = JSON.parse(localStorage.getItem("products") || "[]");
-      const aOrders = JSON.parse(localStorage.getItem("orders") || "[]");
+            this.getView().getModel().setProperty("/username", username);
 
-      // compute counts
-      const iTotal = aOrders.length;
-      const iPending = aOrders.filter(o => (o.status || "").toLowerCase() === "pending").length;
-      const iApproved = aOrders.filter(o => (o.status || "").toLowerCase() === "approved").length;
-      const iTotalProducts = aProducts.length;
+            setInterval(() => {
+                this.getView().getModel().setProperty("/clock",
+                    new Date().toLocaleTimeString()
+                );
+            }, 1000);
+        },
 
-      // donutData per your request: slices (Total, Pending, Approved)
-      const aDonutData = [
-        { status: "Total", count: iTotal },
-        { status: "Pending", count: iPending },
-        { status: "Approved", count: iApproved }
-      ];
+        loadAllData: function () {
 
-      const oData = {
-        products: aProducts,
-        orders: aOrders,
-        totalOrders: iTotal,
-        pendingOrders: iPending,
-        approvedOrders: iApproved,
-        totalProducts: iTotalProducts,
-        donutData: aDonutData,
-        lastUpdated: (new Date()).toLocaleString()
-      };
+            const allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+            const products = JSON.parse(localStorage.getItem("products")) || [];
 
-      const oModel = new JSONModel(oData);
-      this.getView().setModel(oModel);
-    },
+            const pending = allOrders.filter(o => o.status === "Pending");
+            const approved = allOrders.filter(o => o.status === "Approved");
+            const rejected = allOrders.filter(o => o.status === "Rejected");
 
-    /* -------------------- Navigation actions -------------------- */
-    onNavAllOrders: function () {
-      UIComponent.getRouterFor(this).navTo("Orders");
-    },
+            this.getView().setModel(new JSONModel({
+                allOrders,
+                pendingOrdersCount: pending.length,
+                approvedOrdersCount: approved.length,
+                rejectedOrdersCount: rejected.length,
+                totalOrders: allOrders.length,
+                totalProducts: products.length,
+                donutData: [
+                    { status: "Approved", count: approved.length },
+                    { status: "Pending", count: pending.length },
+                    { status: "Rejected", count: rejected.length }
+                ]
+            }));
+        },
 
-    onNavPending: function () {
-      UIComponent.getRouterFor(this).navTo("OrdersFiltered", { filter: "pending" });
-    },
+        // NAVIGATION
+        onNavAllOrders: function () {
+            this._nav("OrdersFiltered", "all");
+        },
+        onNavPending: function () {
+            this._nav("OrdersFiltered", "pending");
+        },
+        onNavApproved: function () {
+            this._nav("OrdersFiltered", "approved");
+        },
+        onNavRejected: function () {
+            this._nav("OrdersFiltered", "rejected");
+        },
 
-    onNavApproved: function () {
-      UIComponent.getRouterFor(this).navTo("OrdersFiltered", { filter: "approved" });
-    },
+        onNavAddProduct: function () {
+            this._nav("AddProduct");
+        },
 
-    onNavAddProduct: function () {
-      // navigate to AddProduct page
-      UIComponent.getRouterFor(this).navTo("AddProduct");
-    },
+        // ⭐ NEW : Navigate to Customer List
+        onNavCustomers: function () {
+            this._nav("CustomerList");
+        },
 
-    onLogout: function () {
-      sessionStorage.removeItem("ompLoggedInUser");
-      MessageToast.show("Logged out successfully");
-      UIComponent.getRouterFor(this).navTo("Login");
-    },
+        _nav: function (route, filter) {
+            sap.ui.core.UIComponent.getRouterFor(this).navTo(route, { filter });
+        },
 
-    /* -------------------- utilities -------------------- */
+        onLogout: function () {
+            MessageToast.show("Logging out...");
+            sap.ui.core.UIComponent.getRouterFor(this).navTo("Login");
+        }
 
-    refreshDashboard: function () {
-      this._loadDashboard();
-      MessageToast.show("Dashboard refreshed");
-    }
-
-  });
+    });
 });

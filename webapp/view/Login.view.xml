@@ -2,15 +2,35 @@
     controllerName="omp.ompui.controller.Login"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
-    
+
     <Page id="LoginPage" title="Login">
         <content>
-            <VBox id="loginVBox" class="sapUiLargeMargin" width="100%" justifyContent="Center" alignItems="Center">
-                <Input id="loginEmail" placeholder="Email" type="Email" width="300px"/>
-                <Input id="loginPassword" placeholder="Password" type="Password" width="300px" class="sapUiSmallMarginTop"/>
-                <Button id="loginBtn" text="Login" width="300px" class="sapUiSmallMarginTop" press=".onLogin"/>
-                <Button id="gotoSignupBtn" text="Create Account" width="300px" type="Transparent" class="sapUiSmallMarginTop" press=".goSignup"/>
+
+            <!-- FULL CENTER CONTAINER -->
+            <VBox id="_IDGenVBox8" width="100%" height="100%"
+                  justifyContent="Center"
+                  alignItems="Center"
+                  class="loginCenterBox">
+
+                <!-- TITLE -->
+                
+                <!-- LOGIN CARD -->
+                <VBox id="_IDGenVBox9" class="loginCard" justifyContent="Center" alignItems="Center">
+
+                    <Title id="_IDGenTitle1" text="LOGIN" level="H2" class="loginTitle"/>
+
+                    <Input id="loginEmail" placeholder="Email" type="Email" width="100%"/>
+                    <Input id="loginPassword" placeholder="Password" type="Password"
+                           width="100%" class="sapUiSmallMarginTop"/>
+
+                    <Button id="loginBtn" text="Login" width="100%" class="sapUiSmallMarginTop" press=".onLogin"/>
+                    <Button id="gotoSignupBtn" text="Create Account" width="100%" type="Transparent"
+                            class="sapUiSmallMarginTop" press=".goSignup"/>
+
+                </VBox>
+
             </VBox>
+
         </content>
     </Page>
 </mvc:View>

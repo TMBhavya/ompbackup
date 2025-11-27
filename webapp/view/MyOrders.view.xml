@@ -1,0 +1,49 @@
+<mvc:View
+  controllerName="omp.ompui.controller.MyOrders"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page id="_IDGenPage2" title="My Orders">
+
+    <content>
+
+      <List id="_IDGenList" items="{/orders}" mode="None">
+
+        <items>
+          <CustomListItem id="_IDGenCustomListItem2">
+            <VBox id="_IDGenVBox6" class="orderCard">
+
+              <!-- Header -->
+              <HBox id="_IDGenHBox6" justifyContent="SpaceBetween" alignItems="Center">
+                <Text id="_IDGenText20" text="{= 'Order # ' + ${orderId}}" class="orderId"/>
+
+                <Text id="_IDGenText21" 
+                  text="{status}" 
+                  class="statusBadge 
+                        {= ${status} === 'Approved' ? 'badgeApproved' : 
+                           ${status} === 'Pending' ? 'badgePending' : 
+                           'badgeRejected'}"
+                />
+              </HBox>
+
+              <Text id="_IDGenText22" text="{productName}" class="productTitle"/>
+              <Text id="_IDGenText23" text="{= 'Qty: ' + ${quantity} + ' | ₹' + ${price}}" class="qtyPrice"/>
+              <Text id="_IDGenText24" text="{= 'Placed on: ' + ${createdAt}}" class="orderDate"/>
+
+              <Button id="_IDGenButton12" 
+                text="Cancel Order"
+                type="Reject"
+                press=".onCancelOrder"
+                class="cancelBtn"/>
+
+            </VBox>
+          </CustomListItem>
+        </items>
+
+      </List>
+
+    </content>
+
+  </Page>
+
+</mvc:View>

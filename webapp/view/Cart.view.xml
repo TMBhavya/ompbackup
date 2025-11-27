@@ -1,17 +1,40 @@
-<mvc:View controllerName="omp.ompui.controller.Cart" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
-  <Page id="_IDGenPage1" title="My Cart">
-    <content>
-      <List id="cartList" items="{/cart}">
-        <items>
-          <StandardListItem id="_IDGenStandardListItem1" title="{name}" description="Qty: {qty} — ₹ {price}" type="Active"/>
-        </items>
-      </List>
+<mvc:View
+  controllerName="omp.ompui.controller.Cart"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:m="sap.m">
 
-      <Toolbar id="_IDGenToolbar" class="cartFooter">
-        <Title id="_IDGenTitle" text="{= 'Total: ₹ ' + ${/cartTotal} }"/>
-        <ToolbarSpacer id="_IDGenToolbarSpacer"/>
-        <Button id="_IDGenButton7" text="Checkout" press="onCheckout" type="Accept"/>
-      </Toolbar>
-    </content>
-  </Page>
+  <m:Page id="cartPage" title="My Cart">
+
+    <m:List id="cartList" items="{/cartItems}">
+      <m:CustomListItem id="_IDGenCustomListItem1">
+        <m:HBox id="_IDGenHBox7" justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMargin">
+
+          <m:VBox id="_IDGenVBox3">
+            <m:Text id="_IDGenText16" text="{name}" class="sapUiSmallMarginBottom"/>
+            <m:Text id="_IDGenText17" text="{= 'Price: ₹ ' + ${price}}" />
+          </m:VBox>
+
+          <!-- Quantity controls -->
+          <m:HBox id="_IDGenHBox8" alignItems="Center" class="quantityBox">
+            <m:Button id="_IDGenButton1" icon="sap-icon://less" press="onDecrease" tooltip="Decrease quantity" />
+            <m:Text id="_IDGenText18" text="{quantity}" class="quantityText" />
+            <m:Button id="_IDGenButton5" icon="sap-icon://add" press="onIncrease" tooltip="Increase quantity" />
+          </m:HBox>
+
+          <m:HBox id="_IDGenHBox9" alignItems="Center" justifyContent="End">
+            <m:Text id="_IDGenText19" text="{= 'Subtotal: ₹ ' + (${price} * ${quantity}) }" class="sapUiTinyMarginEnd"/>
+            <m:Button id="_IDGenButton7" icon="sap-icon://delete" type="Reject" press="onRemoveItem" tooltip="Remove from cart"/>
+          </m:HBox>
+
+        </m:HBox>
+      </m:CustomListItem>
+    </m:List>
+
+    <m:Toolbar id="_IDGenToolbar" class="cartFooter">
+      <m:Title id="_IDGenTitle" text="{= 'Total: ₹ ' + ${/cartTotal} }"/>
+      <m:ToolbarSpacer id="_IDGenToolbarSpacer"/>
+      <m:Button id="_IDGenButton10" text="Checkout" press="onBuyNow" type="Accept"/>
+    </m:Toolbar>
+
+  </m:Page>
 </mvc:View>

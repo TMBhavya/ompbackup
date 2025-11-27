@@ -1,0 +1,21 @@
+<mvc:View
+    controllerName="omp.ompui.controller.OrderPlaced"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="_IDGenPage1" title="Order Placed">
+        <content>
+            <IllustratedMessage id="_IDGenIllustratedMessage"
+                illustrationType="sapIllus-Confirmation"
+                title="Order Placed Successfully!"
+                description="Continue your shopping."
+            />
+
+            <Button id="_IDGenButton11"
+                text="Back to Home"
+                type="Emphasized"
+                press=".onNavHome"
+                class="sapUiLargeMarginTop"/>
+        </content>
+    </Page>
+</mvc:View>
